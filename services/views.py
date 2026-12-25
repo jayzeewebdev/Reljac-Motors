@@ -1,5 +1,6 @@
 from django.shortcuts import get_object_or_404, redirect, render
-
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_http_methods
 from customers.models import VehicleOwner
 from services.forms import ServiceForm, VehicleForm
 from services.models import Service, Vehicle

@@ -41,6 +41,11 @@ class ProfileAccount(AbstractUser):
             'OWNER', 'MANAGER'
         ]
 
+    def add_customers(self):
+        return self.role in [
+            'OWNER', 'MANAGER', 'HR', 'RECEPTIONIST'
+        ]
+
     class Meta:
         verbose_name_plural = 'Profile Account'
         

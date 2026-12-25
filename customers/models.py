@@ -8,6 +8,7 @@ class VehicleOwner(models.Model):
   contact_details     = models.CharField(max_length=20)
   profile_pic         = models.ImageField(upload_to='images/pictures')
   email               = models.EmailField(unique=True, blank=True, null=True)
+  is_active           = models.BooleanField(default=True)
   created_at          = models.DateTimeField(auto_now_add=True)
   updated_at          = models.DateTimeField(auto_now=True)
 

@@ -1,11 +1,18 @@
 from django.shortcuts import get_object_or_404, redirect, render
-
+from django.contrib.auth.decorators import login_required
 from customers.forms import VehicleOwnerForm
 from customers.models import VehicleOwner
 from services.models import Vehicle
+from django.views.decorators.http import require_http_methods
+from django.core.exceptions import PermissionDenied
 
 # Create your views here.
+
+@login_required
+@require_http_methods(['GET', 'POST'])
 def add_customer(request):
+  if not request.user.add_customer():
+    raise PermissionDenied('You are not authorized to perform such activities!')
   if request.method == 'POST':
     customer_form = VehicleOwnerForm(request.POST, request.FILES)
 
@@ -21,7 +28,12 @@ def add_customer(request):
   }
   return render(request, 'customers/add_customer.html', context)
 
+
+@login_required
+@require_http_methods(['GET', 'POST'])
 def edit_customer(request, customer_id):
+  if not request.user.add_customers('You are not authorized to perform such activities!'):
+    raise PermissionDenied()
   customer = get_object_or_404(VehicleOwner, pk=customer_id)
 
   if request.method == 'POST':
@@ -38,12 +50,16 @@ def edit_customer(request, customer_id):
   }
   return render(request, 'customers/edit_customer.html', context)
 
+
 def delete_customer(request, customer_id):
   pass
 
 
-
+@login_required
+@require_http_methods(['GET', 'POST'])
 def all_customers(request):
+  if not request.user.add_customers():
+    raise PermissionDenied('You are not authorized to perform such activities!')
   customers = VehicleOwner.objects.all()
 
   context = {

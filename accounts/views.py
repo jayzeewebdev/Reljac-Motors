@@ -5,10 +5,12 @@ from django.contrib.auth.forms import AuthenticationForm
 from accounts.forms import ProfileAccountForm, ProfileEditingForm
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-
+from django.views.decorators.http import require_http_methods
 from accounts.models import ProfileAccount
 
 # Create your views here.
+
+@require_http_methods(['GET', 'POST'])
 def register_user(request):
   if request.method == 'POST':
     form = ProfileAccountForm(request.POST, request.FILES)
@@ -25,6 +27,8 @@ def register_user(request):
 
   return render(request, 'accounts/register_user.html', context)
 
+
+@require_http_methods(['GET', 'POST'])
 def user_login(request):
   if request.method == 'POST':
     form = AuthenticationForm(request, data=request.POST)
@@ -45,6 +49,9 @@ def user_login(request):
   }
   return render(request, 'accounts/user_login.html', context)
 
+
+@login_required
+@require_http_methods(['GET', 'POST'])
 @login_required
 def add_user(request):
   if not request.user.owner_permission():
@@ -64,6 +71,9 @@ def add_user(request):
   }
   return render(request, 'accounts/add_user.html', context)
 
+
+@login_required
+@require_http_methods(['GET', 'POST'])
 def edit_user(request, pk):
   if not request.user.owner_permission():
     raise PermissionDenied('You are not allowed to perform such actions!')
@@ -83,6 +93,9 @@ def edit_user(request, pk):
   }
   return render(request, 'accounts/edit_user.html', context)
 
+
+@login_required
+@require_http_methods(['GET', 'POST'])
 def delete_user(request, pk):
   if not request.user.owner_permission():
     raise PermissionDenied('You are not allowed to perform such tasks!')
@@ -99,6 +112,9 @@ def delete_user(request, pk):
 
   return render(request, 'accounts/delete_user.html', context)
 
+
+@login_required
+@require_http_methods(['GET', 'POST'])
 def all_users(request):
   users = ProfileAccount.objects.all()
 
@@ -108,6 +124,9 @@ def all_users(request):
 
   return render(request, 'accounts/all_users.html', context)
 
+
+@login_required
+@require_http_methods(['GET', 'POST'])
 def user_profile(request, pk):
   if not request.user.owner_permission():
     raise PermissionDenied('You are not allowed to perform such tasks!')
