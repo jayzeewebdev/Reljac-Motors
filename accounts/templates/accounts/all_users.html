@@ -1,0 +1,70 @@
+{% extends 'header.html' %}
+
+{% block title %}Users{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+  <a href="{% url 'add_user' %}" class="btn btn-primary">Add User</a>
+
+  <div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Username</th>
+          <th scope="col">First</th>
+          <th scope="col">Last</th>
+          <th scope="col">Email</th>
+          <th scope="col">Contact</th>
+          <th scope="col">Role</th>
+          <th scope="col">Status</th>
+          <th scope="col">Superuser</th>
+          <th scope="col">Date Joined</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <th scope="row">{{ forloop.counter }}</th>
+          <td>{{ user.username }}</td>
+          <td>{{ user.first_name }}</td>
+          <td>{{ user.last_name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.contact_details }}</td>
+          <td>{{ user.role }}</td>
+          <td>
+            {% if user.is_active %}
+              <span class="badge text-bg-success">Active</span>
+            {% else %}
+              <span class="badge text-bg-secondary">Inactive</span>
+            {% endif %}
+          </td>
+          <td>{{ user.is_superuser|yesno:"Yes,No" }}</td>
+          <td>{{ user.date_joined|date:"d M Y" }}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <a href="{% url 'edit_user' user.pk %}" class="btn btn-sm btn-dark">Edit</a>
+
+              <form method="post"
+                    action="{% url 'delete_user' user.pk %}"
+                    onsubmit="return confirm('Delete this user? This cannot be undone.');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="10" class="text-center text-muted py-4">No users found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

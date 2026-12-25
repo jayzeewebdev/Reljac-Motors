@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Customer Information Card -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Customer Information</h4>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <small class="text-muted d-block">Name</small>
+                    <strong>{{ customer.first_name|default:"Not provided" }}</strong>
+                </div>
+                <div class="col-md-4">
+                    <small class="text-muted d-block">Email</small>
+                    <strong>{{ customer.email|default:"Not provided" }}</strong>
+                </div>
+                <div class="col-md-4">
+                    <small class="text-muted d-block">Phone</small>
+                    <strong>{{ customer.contact_details|default:"Not provided" }}</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registered Vehicles Section -->
+    <h3 class="mb-3">Registered Vehicles</h3>
+
+    {% for vehicle in vehicles %}
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">{{ vehicle.make }} {{ vehicle.model }}</h5>
+                <span class="badge bg-secondary">
+                    Reg: {{ vehicle.vehicle_reg|default:"N/A" }}
+                </span>
+            </div>
+            <div class="card-body">
+                <h6 class="text-uppercase text-muted small fw-bold mb-3">Service History</h6>
+
+                {% if vehicle.services.all %}
+                    <div class="list-group list-group-flush">
+                        {% for service in vehicle.services.all %}
+                            <div class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                <span>{{ service.description }}</span>
+                                <span class="badge bg-primary rounded-pill">
+                                    {{ service.status }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted fst-italic mb-0">
+                        No services recorded for this vehicle.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">
+            This customer has no registered vehicles.
+        </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

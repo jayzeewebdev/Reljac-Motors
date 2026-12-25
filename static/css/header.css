@@ -1,0 +1,74 @@
+   :root {
+      --graphite: #1e252b;
+      --steel: #3b4650;
+      --oil: #f0b429;
+      --chalk: #f5f6f7;
+      --bs-body-font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    html, body { min-height: 100%; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bg-graphite { background-color: var(--graphite); }
+
+    .btn-oil {
+      background-color: var(--oil);
+      border-color: var(--oil);
+      color: var(--graphite);
+      font-weight: 600;
+    }
+
+    .btn-oil:hover {
+      background-color: #d9a01f;
+      border-color: #d9a01f;
+      color: var(--graphite);
+    }
+
+    .btn-login {
+      border: 1px solid #cfd5da;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 6px 18px;
+    }
+
+    .btn-login:hover {
+      background-color: #fff;
+      color: var(--graphite);
+    }
+
+    .btn-register {
+      border-radius: 6px;
+      padding: 7px 18px;
+    }
+
+    .text-oil { color: var(--oil); }
+
+    .navbar .nav-link.active,
+    .navbar .nav-link:hover { color: var(--oil); }
+
+    .hero {
+      background: linear-gradient(rgba(30,37,43,.85), rgba(30,37,43,.85)), var(--steel);
+      color: #fff;
+      padding: 6rem 0;
+    }
+
+    .service-icon { font-size: 2rem; color: var(--oil); }
+
+    .card { border: 1px solid #dfe3e6; }
+
+    main { flex: 1; }
+
+    footer { margin-top: auto; }
+
+    footer a {
+      color: #cfd5da;
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--oil); }
