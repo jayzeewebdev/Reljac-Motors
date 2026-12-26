@@ -7,6 +7,8 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.views.decorators.http import require_http_methods
 from accounts.models import ProfileAccount
+from django.contrib.auth import logout
+from django.views.decorators.http import require_POST
 
 # Create your views here.
 
@@ -137,3 +139,9 @@ def user_profile(request, pk):
     'profile_info': profile_info,
   }
   return render(request, 'accounts/user_profile.html', context)
+
+
+@require_POST
+def user_logout(request):
+    logout(request)
+    return redirect('login')

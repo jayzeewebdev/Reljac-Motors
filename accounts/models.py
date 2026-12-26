@@ -41,7 +41,7 @@ class ProfileAccount(AbstractUser):
             'OWNER', 'MANAGER'
         ]
 
-    def add_customers(self):
+    def add_customer(self):
         return self.role in [
             'OWNER', 'MANAGER', 'HR', 'RECEPTIONIST'
         ]

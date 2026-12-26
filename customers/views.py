@@ -32,7 +32,7 @@ def add_customer(request):
 @login_required
 @require_http_methods(['GET', 'POST'])
 def edit_customer(request, customer_id):
-  if not request.user.add_customers('You are not authorized to perform such activities!'):
+  if not request.user.add_customer('You are not authorized to perform such activities!'):
     raise PermissionDenied()
   customer = get_object_or_404(VehicleOwner, pk=customer_id)
 
@@ -58,11 +58,13 @@ def delete_customer(request, customer_id):
 @login_required
 @require_http_methods(['GET', 'POST'])
 def all_customers(request):
-  if not request.user.add_customers():
+  if not request.user.add_customer():
     raise PermissionDenied('You are not authorized to perform such activities!')
   customers = VehicleOwner.objects.all()
+  #customer = VehicleOwner.objects.count()
 
   context = {
     'customers': customers,
+    #'customer': customer,
   }
   return render(request, 'customers/all_customers.html', context)
